@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Literacy Integration Dashboard</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+        .ai-gradient-bg {
+            background: linear-gradient(135deg, #1f2937 0%, #065f46 100%);
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Level Toggle Styles (RETAINED IN STYLE BLOCK) */
+        .level-toggle {
+            transition: all 0.2s ease-in-out;
+            @apply px-4 py-2 text-sm font-semibold rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300;
+        }
+        .level-toggle.active {
+            @apply bg-emerald-600 text-white shadow-md;
+        }
+
+        /* --- NOTE: DOMAIN BUTTON STYLES MOVED TO INLINE CLASSES FOR RELIABILITY --- */
+        /* Define Hover/Transition utility groups for clean JS toggling */
+        .hover-classes {
+            /* Define all classes used in the hover state */
+            @apply hover:shadow-xl hover:-translate-y-0.5 hover:bg-emerald-50 hover:border-emerald-500 hover:text-emerald-800;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    // Custom utilities for robust interactivity
+                    transitionProperty: {
+                        'colors': 'background-color, border-color, color',
+                        'shadow-transform': 'box-shadow, transform',
+                    },
+                    transitionTimingFunction: {
+                        'in-out': 'cubic-bezier(0.4, 0, 0.2, 1)',
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-6xl mx-auto rounded-xl overflow-hidden card-shadow">
+        
+        <!-- Header Section -->
+        <header class="ai-gradient-bg text-white p-8 md:p-12 text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-2">AI Literacy Integration Dashboard</h1>
+            <h2 class="text-xl md:text-2xl font-light opacity-90">Mapping Competences for Strategic AI Literacy Implementation</h2>
+            <p class="text-sm mt-4 opacity-75">Based on the **AI Literacy Framework for Primary and Secondary Education (AILit Framework)**</p>
+        </header>
+
+        <main class="bg-white p-6 md:p-10">
+            
+            <!-- Strategic Imperative (The Why) -->
+            <section class="mb-12">
+                <h3 class="text-3xl font-bold text-gray-800 mb-6 border-b-2 border-emerald-400 pb-2">1. The Strategic Imperative: Closing the Readiness Gap</h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 items-center">
+                    
+                    <!-- Stat 1: Future Belief -->
+                    <div class="p-4 bg-yellow-50 rounded-lg border border-yellow-200 h-full flex flex-col justify-center">
+                        <p class="text-xl font-semibold text-gray-700 leading-relaxed">
+                            <span class="text-xl font-extrabold text-gray-900">74%</span> of youth believe AI is vital to their future careers.
+                        </p>
+                        <p class="text-xs mt-2 text-gray-500 italic">Source: Vodafone Foundation, 2024</p>
+                    </div>
+                    
+                    <!-- Stat 2: School Preparation -->
+                    <div class="p-4 bg-red-50 rounded-lg border border-red-200 h-full flex flex-col justify-center">
+                        <p class="text-xl font-semibold text-gray-700 leading-relaxed">
+                            Only <span class="text-xl font-extrabold text-gray-900">46%</span> feel their schools adequately prepare them for AI.
+                        </p>
+                        <p class="text-xs mt-2 text-gray-500 italic">Source: Vodafone Foundation, 2024</p>
+                    </div>
+
+                    <!-- Stat 3: Social Media Learning (Replacement Stat) -->
+                     <div class="p-4 bg-blue-50 rounded-lg border border-blue-200 h-full flex flex-col justify-center">
+                        <p class="text-xl font-semibold text-gray-700 leading-relaxed">
+                            <span class="text-xl font-extrabold text-gray-900">55%</span> of young people learn about AI from social media.
+                        </p>
+                        <p class="text-xs mt-2 text-gray-500 italic">Source: Merriman & Sanz Sáiz, 2024</p>
+                    </div>
+                    
+                    <!-- Stat 4: Skill Gap -->
+                     <div class="p-4 bg-green-50 rounded-lg border border-green-200 h-full flex flex-col justify-center">
+                        <p class="text-xl font-semibold text-gray-700 leading-relaxed">
+                            <span class="text-xl font-extrabold text-gray-900">49%</span> of young adults struggle to identify AI errors like inventing facts.
+                        </p>
+                        <p class="text-xs mt-2 text-gray-500 italic">Source: Merriman & Sanz Sáiz, 2024</p>
+                    </div>
+                </div>
+                
+                <!-- Quote Card -->
+                <div class="mt-6 p-6 bg-gray-100 rounded-lg border border-gray-300">
+                    <p class="text-lg italic text-gray-700">
+                        "Without this support, learners may uncritically accept AI-generated content, adopt habits that compromise academic integrity, or neglect skills like critical thinking..."
+                    </p>
+                    <p class="text-sm mt-2 font-semibold text-gray-600 text-right">— AILit Framework (p. 8)</p>
+                </div>
+                
+                <p class="mt-6 text-lg text-gray-600">
+                    <span class="font-bold">Our Goal:</span> Close the AI skills gap by integrating technical knowledge, durable skills, and future-ready attitudes across all subjects. This framework provides the map.
+                </p>
+            </section>
+            
+            <!-- AI Literacy Definition (The What) -->
+            <section class="mb-12">
+                <h3 class="text-3xl font-bold text-gray-800 mb-6 border-b-2 border-emerald-400 pb-2">2. Defining AI Literacy</h3>
+                <div class="p-6 bg-emerald-50 rounded-xl border-l-4 border-emerald-500">
+                    <p class="text-lg md:text-xl text-gray-800 font-medium">
+                        AI Literacy is the foundation of technical knowledge, durable skills, and future-ready attitudes required to thrive in a world influenced by AI.
+                    </p>
+                    <p class="mt-4 text-base text-gray-600">
+                        It enables learners to engage, create with, manage, and design AI, while critically evaluating its benefits, risks, and ethical implications.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Interactive Domain Navigator (The How) -->
+            <section class="mb-12">
+                <h3 class="text-3xl font-bold text-gray-800 mb-8 border-b-2 border-emerald-400 pb-2">3. Domain Navigator: Competence Deep Dive</h3>
+                
+                <!-- Domain Buttons -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                    <!-- Base class for all buttons (inactive appearance + shared transitions) -->
+                    <button id="btn-engaging" 
+                            class="domain-button p-4 rounded-xl border-2 font-bold shadow-md flex items-center justify-center text-center transition-shadow transform hover:shadow-xl hover:-translate-y-0.5 hover:bg-emerald-50 hover:border-emerald-500 hover:text-emerald-800 border-emerald-700 bg-emerald-600 text-white shadow-xl ring-2 ring-emerald-300" 
+                            data-domain="engaging" 
+                            style="min-height: 70px;">
+                        <span class="text-2xl mr-2">💡</span> 1. Engaging with AI
+                    </button>
+                    <button id="btn-creating" 
+                            class="domain-button p-4 rounded-xl border-2 border-gray-300 text-gray-700 font-bold bg-gray-100 shadow-md flex items-center justify-center text-center transition-shadow transform hover:shadow-xl hover:-translate-y-0.5 hover:bg-emerald-50 hover:border-emerald-500 hover:text-emerald-800" 
+                            data-domain="creating" 
+                            style="min-height: 70px;">
+                        <span class="text-2xl mr-2">🎨</span> 2. Creating with AI
+                    </button>
+                    <button id="btn-managing" 
+                            class="domain-button p-4 rounded-xl border-2 border-gray-300 text-gray-700 font-bold bg-gray-100 shadow-md flex items-center justify-center text-center transition-shadow transform hover:shadow-xl hover:-translate-y-0.5 hover:bg-emerald-50 hover:border-emerald-500 hover:text-emerald-800" 
+                            data-domain="managing" 
+                            style="min-height: 70px;">
+                        <span class="text-2xl mr-2">⚙️</span> 3. Managing AI
+                    </button>
+                    <button id="btn-designing" 
+                            class="domain-button p-4 rounded-xl border-2 border-gray-300 text-gray-700 font-bold bg-gray-100 shadow-md flex items-center justify-center text-center transition-shadow transform hover:shadow-xl hover:-translate-y-0.5 hover:bg-emerald-50 hover:border-emerald-500 hover:text-emerald-800" 
+                            data-domain="designing" 
+                            style="min-height: 70px;">
+                        <span class="text-2xl mr-2">💻</span> 4. Designing AI
+                    </button>
+                </div>
+
+                <!-- Domain Details Panel -->
+                <div id="domain-details" class="p-6 md:p-8 bg-gray-50 rounded-xl border border-gray-200 card-shadow">
+                    <!-- Content will be injected here by JavaScript -->
+                    <div class="flex items-center justify-center h-48 text-gray-500" id="details-placeholder">
+                        Click a Domain above to see the associated Knowledge, Skills, and Attitudes (KSA).
+                    </div>
+                </div>
+            </section>
+
+        </main>
+        
+        <!-- Footer / Script -->
+        <footer class="ai-gradient-bg p-4 text-center text-white text-sm opacity-80">
+            <p>Source: AILit Framework Review Draft (May 2025) | Click the domains above to see the KSA mapping.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Global variable to track the currently selected level (default to elementary)
+        let currentLevel = 'elementary'; 
+        let currentDomain = 'engaging'; // Track active domain
+
+        const domainsData = {
+            engaging: {
+                title: '1. Engaging with AI',
+                quote: '"I recognize AI\'s influence."',
+                summary: 'Focuses on critical consumption: recognizing AI’s presence in daily life, evaluating outputs for bias/accuracy, and analyzing its ethical alignment.',
+                scenario: {
+                    elementary: {
+                        title: 'Elementary (K-6) Focus: Verifying Authenticity',
+                        example: 'A student uses an AI image generator to find "a picture of a blue amphibian" for their research. They must then review the output and **realize the image is fake or impossible**, prompting them to manually search for real blue frogs to verify the information.',
+                        explanation: 'The core addition here is the **Mandate to Verify**. The student acts as an informed consumer, learning that AI can generate non-factual content (Knowledge of AI Capabilities/Limitations). This builds the **Critical Thinking Skill** and **Responsible Attitude** required to reject erroneous AI outputs.'
+                    },
+                    secondary: {
+                        title: 'Secondary (7-12) Focus: Evaluating Credibility',
+                        example: 'A student uses a large language model (LLM) to research habitat destruction data for their animal. They must then analyze the **sources provided by the LLM**, checking if the cited documents are peer-reviewed scientific journals or biased advocacy reports before accepting the data.',
+                        explanation: 'The core addition here is the **Mandate to Evaluate Credibility**. The student recognizes AI\'s role in synthesizing information and applies **Critical Thinking** (Skill) to assess the trustworthiness and potential bias of the underlying sources (Knowledge of AI’s Role in Society), moving beyond simple fact-checking.'
+                    }
+                },
+                knowledge: [
+                    'Nature of AI (Algorithms, Inference)',
+                    'AI Capabilities & Limitations (Misinformation/Deepfakes)',
+                    'AI Reflects Human Choices (Bias & Unfair Outcomes)',
+                    'AI\'s Role in Society (Surveillance, Decision-Making)'
+                ],
+                skills: [
+                    'Critical Thinking: Evaluate AI-generated content.',
+                    'Self & Social Awareness: Recognize AI’s influence on choices.',
+                    'Problem Solving: Determine when AI is appropriate/inappropriate.'
+                ],
+                attitudes: [
+                    'Responsible (Commitment to preventing harm)',
+                    'Curious (Eager to explore and understand)',
+                    'Empathetic (Weighing benefits and risks on different groups)'
+                ]
+            },
+            creating: {
+                title: '2. Creating with AI',
+                quote: '"I collaborate with AI to create new things."',
+                summary: 'Focuses on co-creation: collaborating with AI in creative processes, refining ideas through iteration, and ensuring ethical use of content and attribution.',
+                scenario: {
+                    elementary: {
+                        title: 'Elementary (K-6) Focus: Co-Creation and Voice',
+                        example: 'The student asks an AI to write a short, fun song about their animal. They then **rewrite the chorus and one verse** to better fit the animal\'s key trait and proudly tell the class, "I worked with a bot to start my song, but I made the best parts myself!"',
+                        explanation: 'The task elevates from checking content to **collaborative design**. The new step is **Refining and Taking Ownership**. This demonstrates the **Creativity Skill** by insisting the student infuse their unique perspective, while using simple communication to acknowledge the AI\'s limited role (Knowledge of Generative AI).'
+                    },
+                    secondary: {
+                        title: 'Secondary (7-12) Focus: Attribution and Refinement',
+                        example: 'The student uses an AI to generate various artistic styles (e.g., watercolor, charcoal) of their animal for a presentation cover. They select the best style, **edit the image using graphic software**, and include a footnote clearly stating the AI tool and prompt used for generation.',
+                        explanation: 'The task focuses on **Attribution and Ethical Refinement**. The new step is adhering to high ethical standards (Knowledge of Copyright/Ownership). The student applies the **Creativity Skill** and **Responsible Attitude** by using the AI as an *augmentative tool* that requires clear citation, not the sole creator.'
+                    }
+                },
+                knowledge: [
+                    'Generative AI (Probabilities, lack of intent)',
+                    'AI Capabilities & Limitations (Lacks originality/emotion)',
+                    'AI\'s Role in Society (Copyright, Authorship, Ownership)'
+                ],
+                skills: [
+                    'Creativity: Collaborate with AI to refine original ideas.',
+                    'Computational Thinking: Provide structured instructions (Prompt Engineering).',
+                    'Communication: Explain AI use without anthropomorphism.'
+                ],
+                attitudes: [
+                    'Innovative (Seek to use AI to address challenges)',
+                    'Adaptable (Open to iterative process and feedback)',
+                    'Responsible (Accountable for final content and attribution)'
+                ]
+            },
+            managing: {
+                title: '3. Managing AI',
+                quote: '"I use AI to enhance and support my tasks."',
+                summary: 'Focuses on strategic delegation: determining which tasks are best suited for human judgment vs. AI automation, and guiding AI outputs with clear goals.',
+                scenario: {
+                    elementary: {
+                        title: 'Elementary (K-6) Focus: Smart Delegation',
+                        example: 'The student divides the project: asking the AI to **alphabetize a list of animal threats** (automation) while they focus their time on physically **drawing and labeling** the animal’s anatomy (human judgment/skill).',
+                        explanation: 'This domain focuses on **Smart Delegation**. The student uses the **Problem Solving Skill** to consciously assign routine tasks to the AI (Knowledge of AI Reshaping Work). This maximizes their limited time for the **human-centric task** (drawing, dexterity), ensuring AI augments their learning process.'
+                    },
+                    secondary: {
+                        title: 'Secondary (7-12) Focus: Strategic Augmentation',
+                        example: 'The student breaks down the research: delegating the AI to **summarize two complex scientific papers** (data analysis) while the student focuses on **synthesizing the papers\' ethical implications** for conservation efforts (human judgment).',
+                        explanation: 'This domain focuses on **Strategic Augmentation**. The student uses the **Computational Thinking Skill** to decompose complex work, leveraging the AI for *data summarization* (automation) so they can apply their **critical analysis and ethical reasoning** (Knowledge of Human Judgment), ensuring AI augments their advanced cognitive tasks.'
+                    }
+                },
+                knowledge: [
+                    'AI Reshapes Work (Automation, Augmentation)',
+                    'AI Capabilities & Limitations (Need for human judgment)',
+                    'Ethical AI Design (Transparency, Fairness, Accountability)'
+                ],
+                skills: [
+                    'Problem Solving: Determine when/how to use AI.',
+                    'Collaboration: Work effectively with AI and humans.',
+                    'Computational Thinking: Decompose problems into AI/human tasks.'
+                ],
+                attitudes: [
+                    'Responsible (Think carefully about how AI is used)',
+                    'Innovative (Identify opportunities for process improvement)',
+                    'Adaptable (Flexibility in distributing tasks)'
+                ]
+            },
+            designing: {
+                title: '4. Designing AI',
+                quote: '"I understand and shape AI\'s behaviors."',
+                summary: 'Focuses on building capacity: hands-on exploration of how data, design choices, and model behavior influence the fairness, usefulness, and impact of AI systems.',
+                scenario: {
+                    elementary: {
+                        title: 'Elementary (K-6) Focus: Rule Mapping',
+                        example: 'The class conceptually builds a simple "sorting game" that uses rules to categorize animals (e.g., "if (has fur) then (mammal)"). They discuss what happens if they encounter a weird animal (like a platypus) that **breaks their simple rules**, learning why AI needs complex data.',
+                        explanation: 'The critical addition is the **Rule Mapping Thought Experiment**. The student learns the **Computational Thinking Skill** by examining how simple rules fail when faced with complex, real-world data (Knowledge of the Nature of AI). This begins to position them as someone who understands system limitations.'
+                    },
+                    secondary: {
+                        title: 'Secondary (7-12) Focus: Ethical Data Curation',
+                        example: 'The student outlines a proposal for a new AI system that helps local conservationists track endangered animal populations. They identify the data required and discuss how to prevent the AI from **over-representing common species** or failing to identify rare ones due to biased training data.',
+                        explanation: 'The critical addition is the **Ethical Data Curation Proposal**. The student uses **Self & Social Awareness** (Skill) to explore how human data choices directly create bias (Knowledge of Bias). This builds the **Responsible Attitude** required to advocate for ethical system design and governance.'
+                    }
+                },
+                knowledge: [
+                    'AI Reflects Human Choices (Collect/Label/Curate Data)',
+                    'AI Reflects Human Choices (Bias in Data/Algorithm)',
+                    'AI Systems (Fixed rules vs. Machine Learning Models)',
+                    'AI\'s Role in Society (Auditing, Regulation, Accountability)'
+                ],
+                skills: [
+                    'Computational Thinking: Understand rules, data, and categorization.',
+                    'Self & Social Awareness: Connect AI design to community problems.',
+                    'Collaboration: Evaluate systems using user feedback.'
+                ],
+                attitudes: [
+                    'Curious (Eager to explore how AI evolves)',
+                    'Innovative (Use AI to create positive change)',
+                    'Responsible (Commitment to human-centered design)'
+                ]
+            }
+        };
+
+        const detailsPanel = document.getElementById('domain-details');
+        
+        // Define ALL classes related to active/inactive state for reliable toggling
+        const activeClasses = ['border-emerald-700', 'bg-emerald-600', 'text-white', 'shadow-xl', 'ring-2', 'ring-emerald-300'];
+        const inactiveClasses = ['border-gray-300', 'bg-gray-100', 'text-gray-700'];
+        const hoverClasses = ['hover:shadow-xl', 'hover:-translate-y-0.5', 'hover:bg-emerald-50', 'hover:border-emerald-500', 'hover:text-emerald-800'];
+
+
+        function updateLevel(newLevel) {
+            currentLevel = newLevel;
+            // Update toggle button states
+            document.querySelectorAll('.level-toggle').forEach(toggle => {
+                toggle.classList.remove('active');
+            });
+            document.querySelector(`.level-toggle[data-level="${newLevel}"]`).classList.add('active');
+            
+            // Re-render the details for the current domain
+            renderDetails(currentDomain);
+        }
+
+        function setActiveButton(domainKey) {
+            // 1. Get ALL domain buttons
+            const allButtons = document.querySelectorAll('.domain-button');
+
+            allButtons.forEach(btn => {
+                // 2. CLEAR active style from ALL buttons
+                btn.classList.remove('active', ...activeClasses); 
+                
+                // 3. APPLY inactive style to ALL buttons, ensuring hover classes are also present when inactive
+                btn.classList.add(...inactiveClasses, ...hoverClasses);
+            });
+
+            // 4. APPLY active style to the selected button
+            const button = document.getElementById(`btn-${domainKey}`);
+            if (button) {
+                button.classList.add('active', ...activeClasses);
+                button.classList.remove(...inactiveClasses);
+                // CRITICAL FIX: Remove the hover classes from the ACTIVE button so it doesn't try to change color when you mouse over the one that should stay solid.
+                button.classList.remove(...hoverClasses); 
+            }
+        }
+
+
+        function renderDetails(domainKey) {
+            currentDomain = domainKey;
+            setActiveButton(domainKey); // Set the button's active style
+            
+            const data = domainsData[domainKey];
+            if (!data) return;
+
+            const scenarioData = data.scenario[currentLevel];
+
+            detailsPanel.innerHTML = `
+                <h4 class="text-2xl font-bold text-gray-800 mb-2 flex flex-wrap items-center">
+                    ${data.title}
+                    <span class="text-lg font-normal text-emerald-600 ml-0 mt-1 md:ml-4 md:mt-0 italic">${data.quote}</span>
+                </h4>
+                <p class="text-lg text-gray-700 mb-6 border-b pb-4">${data.summary}</p>
+
+                <!-- SCENARIO LEVEL TOGGLE -->
+                <div class="flex space-x-3 mb-6 items-center">
+                    <span class="font-semibold text-gray-700">Scenario Level:</span>
+                    <button class="level-toggle ${currentLevel === 'elementary' ? 'active' : ''}" data-level="elementary" onclick="updateLevel('elementary')">K-6 (Elementary)</button>
+                    <button class="level-toggle ${currentLevel === 'secondary' ? 'active' : ''}" data-level="secondary" onclick="updateLevel('secondary')">7-12 (Secondary)</button>
+                </div>
+                <!-- END TOGGLE -->
+
+                <!-- REAL WORLD EXAMPLE SECTION -->
+                <div class="mb-8 p-4 bg-white border-l-4 border-yellow-500 rounded-lg shadow-inner">
+                    <h5 class="text-xl font-bold text-yellow-700 mb-2 flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                        Integrated Scenario: Pick an Animal Research Project — ${scenarioData.title}
+                    </h5>
+                    <p class="text-base text-gray-700">${scenarioData.example}</p>
+                    
+                    <div class="mt-4 p-3 bg-gray-200 rounded-lg border border-gray-300">
+                        <h6 class="text-md font-bold text-gray-700 mb-1">Summary of Learning Integration:</h6>
+                        <p class="text-sm text-gray-600">${scenarioData.explanation}</p>
+                    </div>
+                </div>
+                <!-- END EXAMPLE SECTION -->
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Knowledge -->
+                    <div class="p-4 rounded-lg bg-blue-100 border-l-4 border-blue-600">
+                        <h5 class="text-lg font-bold text-blue-800 mb-3">What Students Know (Foundational Concepts)</h5>
+                        <ul class="text-sm text-gray-700 list-disc pl-5 space-y-1">
+                            ${data.knowledge.map(item => `<li>${item}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    <!-- Skills -->
+                    <div class="p-4 rounded-lg bg-green-100 border-l-4 border-green-600">
+                        <h5 class="text-lg font-bold text-green-800 mb-3">What Students Can Do (Durable Skills)</h5>
+                        <ul class="text-sm text-gray-700 list-disc pl-5 space-y-1">
+                            ${data.skills.map(item => `<li>${item}</li>`).join('')}
+                        </ul>
+                    </div>
+
+                    <!-- Attitudes -->
+                    <div class="p-4 rounded-lg bg-pink-100 border-l-4 border-pink-600">
+                        <h5 class="text-lg font-bold text-pink-800 mb-3">How Students Think (Mindsets)</h5>
+                        <ul class="text-sm text-gray-700 list-disc pl-5 space-y-1">
+                            ${data.attitudes.map(item => `<li>${item}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Use event delegation for all buttons
+        document.querySelector('.grid.gap-4.mb-8').addEventListener('click', (event) => {
+            let target = event.target.closest('button');
+            if (!target || !target.dataset.domain) return; // Ensure it's a domain button
+
+            const domainKey = target.dataset.domain;
+            renderDetails(domainKey);
+        });
+
+        // Initialize with the first domain ('engaging') and currentLevel (elementary)
+        document.addEventListener('DOMContentLoaded', () => {
+            renderDetails('engaging');
+        });
+
+        // Expose updateLevel to global scope for button clicks
+        window.updateLevel = updateLevel;
+    </script>
+</body>
+</html>
